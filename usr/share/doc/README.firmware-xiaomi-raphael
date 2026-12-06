@@ -44,3 +44,17 @@ Shared libraries / skels loaded by the ADSP/SLPI at runtime (e.g.
 
 `mcfg_sw` / `mcfg_hw` configuration databases selected by the modem at
 runtime for operator/region-specific settings.
+
+## Optional (squashed from `NON_HLOS`, not requested by the kernel by default)
+
+These are available if you want the corresponding feature, but a normal
+boot does not load them. Names mirror the source package so they are easy
+to trace back.
+
+| File | Source package | What it is | When you'd want it |
+|---|---|---|---|
+| `npu.mbn` | `npu.mdt` | Hexagon NPU firmware | Camera / ML acceleration (qcom NPU driver). |
+| `cpe_9340.mbn` | `cpe_9340.mdt` | Codec Processing Engine (variant A) | Voice-call audio processing on some platforms. |
+| `cpe_intl.mbn` | `cpe_intl.mdt` | Codec Processing Engine (international variant) | As above, international SKU. |
+| `voicepri.mbn` | `voicepri.mdt` | Voice processing | Call-audio voice processing. |
+| `gfraph.mbn` | `gfraph.mdt` | Goodix in-display fingerprint firmware (raphael-specific) | In-display fingerprint support in mainline. |
