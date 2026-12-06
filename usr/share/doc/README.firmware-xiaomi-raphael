@@ -1,0 +1,46 @@
+# Mainline kernel firmware (`lib/firmware/qcom/sm8150/Xiaomi/raphael/`)
+
+These are the images the kernel's remoteproc / firmware loader requests
+(`firmware-name` in `sm8150-xiaomi-raphael.dts`). Names are case-sensitive:
+the DTS uses capital `Xiaomi`.
+
+| File | Subsystem | Purpose |
+|---|---|---|
+| `adsp.mbn` | ADSP (Audio DSP) | Audio offload, AFE/ADM routing, SLIMbus control service, Bluetooth audio. Required for sound. |
+| `cdsp.mbn` | CDSP (Compute DSP) | Hexagon compute (FastRPC). Used by camera, ML, etc. |
+| `slpi.mbn` | SLPI (Sensor Low Power Island) | Sensors (accelerometer, gyro, …). Extracted from `slpi_rp.mdt`. |
+| `modem.mbn` | MPSS (Modem) | Baseband / cellular. Plus `modem_pr/` (modem provisioning configs). |
+| `venus.mbn` | Venus (Video) | Hardware video encode/decode (V4L2). |
+| `ipa_fws.mbn` | IPA (IP Accelerator) | Inline packet processing for the modem data path. |
+| `a640_zap.mbn` | Adreno (GPU) | Zap shader for the Adreno 640 GPU (`a640_zap`). |
+| `wlanmdsp.mbn` | WLAN (modem PD) | Image loaded by the modem's `wlan_process` protection domain and served by `tqftpserv`. Must match the modem firmware (WLAN.HL.3.0 here); the mainline `WLAN.HL.2.0` copy breaks WiFi. |
+
+## Audio calibration (`usr/share/qcom/acdb/`)
+
+ACDB (Audio Calibration Database) files used by the ADSP AFE. Loaded by
+userspace (`acdbrtac`/tinyalsa) to apply device-specific tuning.
+
+## Sensor calibration (`usr/share/qcom/sensors/`)
+
+Sensor registry and calibration data consumed by the SLPI sensor daemon
+(`sensors.qcom`).
+
+## DSP libraries (`usr/share/qcom/dsp/`)
+
+Shared libraries / skels loaded by the ADSP/SLPI at runtime (e.g.
+`libchre_slpi_skel.so`, CHRE nanoapps).
+
+## WiFi / Bluetooth (`lib/firmware/`)
+
+- `ath10k/WCN3990/hw1.0/` — host WiFi driver firmware (`firmware-5.bin`,
+  `board-2.bin`). Kept from `linux-firmware-atheros` (the Aospa copy is
+  Android board data and breaks scanning). `board-2.bin` is the 893 KB
+  mainline version.
+- `qca/` — Bluetooth firmware (`crnv21.bin`, `crbtfw21.tlv`). Symlinked to
+  the top of `/lib/firmware` because the DTS uses bare names.
+- `bdwlan.*`, `bd_f11*.bin` — WiFi board data variants.
+
+## Modem provisioning (`lib/firmware/qcom/sm8150/Xiaomi/raphael/modem_pr/`)
+
+`mcfg_sw` / `mcfg_hw` configuration databases selected by the modem at
+runtime for operator/region-specific settings.
